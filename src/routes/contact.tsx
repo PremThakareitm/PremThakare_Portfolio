@@ -12,13 +12,12 @@ export const Route = createFileRoute("/contact")({
       { title: `Contact — ${site.name}` },
       {
         name: "description",
-        content:
-          "Get in touch with Prem Thakare about full-stack, AI automation, and cloud engineering work.",
+        content: "Contact Prem Thakare about an internship, a freelance project, or an idea.",
       },
       { property: "og:title", content: `Contact — ${site.name}` },
       {
         property: "og:description",
-        content: "Let's turn an idea into something useful.",
+        content: "Tell Prem what's slow, broken, or missing.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -41,14 +40,14 @@ const links = [
 function ContactPage() {
   return (
     <PageFrame>
-      <main className="mx-auto max-w-[1000px] px-4 pb-24 pt-28 sm:px-8 sm:pt-40">
+      <main className="mx-auto max-w-[1264px] px-4 pb-24 pt-28 sm:px-8 sm:pt-40">
         <Reveal>
           <p className="label-xs text-muted-foreground">Contact</p>
           <h1 className="display mt-4 max-w-2xl text-4xl text-foreground sm:text-6xl">
             {site.contact.heading}
           </h1>
-          <p className="mt-5 max-w-xl text-sm text-muted-foreground">
-            {site.contact.support} Open to internships, freelance, and collaborations.
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
+            {site.contact.support}
           </p>
         </Reveal>
 
@@ -64,7 +63,7 @@ function ContactPage() {
                     href={link.href}
                     target={link.href.startsWith("http") ? "_blank" : undefined}
                     rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-                    className="glass group block rounded-[24px] border border-hairline p-6 transition-all duration-500 hover:scale-[1.015] hover:shadow-lift"
+                    className="group card-surface block rounded-[24px] p-6 hover:-translate-y-1 hover:shadow-lift"
                   >
                     <span className="label-xs text-muted-foreground">{link.label}</span>
                     <span className="mt-3 flex items-center justify-between gap-3 text-base text-foreground">
@@ -87,7 +86,7 @@ function ContactPage() {
               </a>
             </Reveal>
             <p className="mt-8 text-sm text-muted-foreground">
-              {site.contact.location} · {site.hero.availability}
+              {site.contact.location}. {site.hero.availability}.
             </p>
           </div>
         </div>

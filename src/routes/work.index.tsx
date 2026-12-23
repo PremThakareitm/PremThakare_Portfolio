@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { PageFrame } from "@/components/layout/PageFrame";
 import { Reveal } from "@/components/motion/Reveal";
+import { Lens } from "@/components/system/Lens";
 import { ProjectCard } from "@/components/work/ProjectCard";
 import { projects, projectTypes, type ProjectType } from "@/data/projects";
 import { site } from "@/data/site";
@@ -17,12 +18,12 @@ export const Route = createFileRoute("/work/")({
       {
         name: "description",
         content:
-          "Selected products and systems built by Prem Thakare across full-stack, AI automation, and cloud engineering.",
+          "Projects by Prem Thakare: AI and machine learning systems, full-stack apps, and websites for businesses.",
       },
       { property: "og:title", content: `Work — ${site.name}` },
       {
         property: "og:description",
-        content: "Selected products and systems: platforms, AI features, and cloud delivery.",
+        content: "AI and machine learning systems, full-stack apps, and websites for businesses.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -40,13 +41,15 @@ function WorkPage() {
 
   return (
     <PageFrame>
-      <main className="mx-auto max-w-[1400px] px-4 pb-24 pt-28 sm:px-8 sm:pt-40">
+      <main className="mx-auto max-w-[1264px] px-4 pb-24 pt-28 sm:px-8 sm:pt-40">
         <Reveal>
-          <p className="label-xs text-muted-foreground">Selected work</p>
+          <p className="label-xs text-muted-foreground">Work</p>
           <h1 className="display mt-4 max-w-3xl text-4xl text-foreground sm:text-6xl">
-            {site.rooms.heading}
+            {site.work.heading}
           </h1>
-          <p className="mt-5 max-w-xl text-sm text-muted-foreground">{site.rooms.subheading}</p>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
+            <Lens simple={site.work.simple} technical={site.work.technical} />
+          </p>
         </Reveal>
 
         <nav aria-label="Filter projects" className="mt-10 flex flex-wrap gap-2">

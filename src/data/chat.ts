@@ -6,7 +6,7 @@ const knowledge: Entry[] = [
   {
     keys: ["campuspe", "campus pe", "placement", "auto-apply", "auto apply", "edufu"],
     answer:
-      "CampusPe is Prem's featured work at Edufu Technologies, where he's a Full-Stack Developer Intern (June 2025–present, remote Bangalore). It's an AI placement platform for 800+ VTU students, with Auto-Apply (Playwright + Ollama), AI resume generation (OpenAI and Claude), and deploys on AWS and Azure. Open Work → CampusPe for the full room.",
+      "CampusPe is Prem's featured work at Edufu Technologies, where he's a Full-Stack Developer Intern (June 2025 to present, remote Bangalore). It's an AI placement platform for 800+ VTU students, with Auto-Apply (Playwright + Ollama), AI resume generation (OpenAI and Claude), and deploys on AWS and Azure. Open Work, then CampusPe, for the full story.",
   },
   {
     keys: ["micekart", "mice kart", "travel", "event"],
@@ -69,7 +69,14 @@ const knowledge: Entry[] = [
       "Bites & Brilliance is a restaurant menu and ordering app built in Flutter for Android, iOS, and web, with an Express API.",
   },
   {
-    keys: ["machine learning", "ai project", "ml project", "ai ml", "data science", "deep learning"],
+    keys: [
+      "machine learning",
+      "ai project",
+      "ml project",
+      "ai ml",
+      "data science",
+      "deep learning",
+    ],
     answer:
       "Prem's AI work: CampusPe (Auto-Apply and AI resumes), ExplainInspect AI (defect inspection), Disaster Tweet Triage (NLP), LLM Inference Service (FastAPI), StartupFund AI (MLOps), MailMind (phishing detection), and AI Resume Generator. Filter Work by AI & ML to see them.",
   },
@@ -86,20 +93,41 @@ const knowledge: Entry[] = [
   {
     keys: ["experience", "intern", "job", "lets upgrade", "career", "work history"],
     answer:
-      "Two internships: (1) Full-Stack Developer Intern at Edufu / CampusPe, June 2025–present, Remote Bangalore — Auto-Apply, AI resumes, AWS/Azure. (2) Software Development & Engineering Intern at Lets Upgrade, Dec 2023–Jan 2024, Mumbai — responsive UI and design-to-build work.",
+      "Two internships: (1) Full-Stack Developer Intern at Edufu / CampusPe, June 2025 to present, remote Bangalore: Auto-Apply, AI resumes, AWS/Azure. (2) Software Development & Engineering Intern at Lets Upgrade, Dec 2023–Jan 2024, Mumbai: responsive UI and design-to-build work.",
   },
   {
-    keys: ["skill", "stack", "technolog", "react", "node", "playwright", "ollama", "aws", "azure", "toolkit"],
+    keys: [
+      "skill",
+      "stack",
+      "technolog",
+      "react",
+      "node",
+      "playwright",
+      "ollama",
+      "aws",
+      "azure",
+      "toolkit",
+    ],
     answer:
       "Languages: Python, C++, JavaScript. Frontend: React.js, Tailwind, Flutter. Backend: Node.js, Express, PHP, REST, webhooks. AI: OpenAI, Claude, Ollama, Playwright. Cloud: AWS, Azure, GitHub Actions, Bunny.net. Data: MongoDB, SQL, Firebase. Testing: Selenium, Cypress, Jenkins, JMeter.",
   },
   {
     keys: ["project", "portfolio", "built", "shipped"],
     answer:
-      "Selected work: CampusPe, ExplainInspect AI, Disaster Tweet Triage, LLM Inference Service, StartupFund AI, MailMind, and AI Resume Generator on the AI side; Livspace Clone, Bites & Brilliance, and GrabOn for full-stack; MICEKart, Shivai Masale, and Nakoda Overseas as freelance. The Work page has a room for each.",
+      "Selected work: CampusPe, ExplainInspect AI, Disaster Tweet Triage, LLM Inference Service, StartupFund AI, MailMind, and AI Resume Generator on the AI side; Livspace Clone, Bites & Brilliance, and GrabOn for full-stack; MICEKart, Shivai Masale, and Nakoda Overseas as freelance. Each one has its own page under Work.",
   },
   {
-    keys: ["education", "college", "university", "cgpa", "itm", "school", "study", "degree", "graduate"],
+    keys: [
+      "education",
+      "college",
+      "university",
+      "cgpa",
+      "itm",
+      "school",
+      "study",
+      "degree",
+      "graduate",
+    ],
     answer:
       "B.Tech Computer Science & Engineering at ITM Skills University, Navi Mumbai, Aug 2023–2027, 9.3 CGPA. 12th CBSE 73% (2022–23) and 10th 87.6% (2020–21) at Nashik Cambridge School.",
   },
@@ -120,32 +148,36 @@ const knowledge: Entry[] = [
   {
     keys: ["contact", "email", "phone", "linkedin", "hire", "freelance", "reach", "message"],
     answer:
-      "Email premthakare96680@gmail.com, phone +91 9156621088, LinkedIn linkedin.com/in/premthakare/, GitHub github.com/PremThakareitm. The Contact page has a form that goes to his inbox. He's open to internships, freelance, and collaborations.",
+      "Email premthakare96680@gmail.com, phone +91 91566 21088, LinkedIn linkedin.com/in/premthakare/, GitHub github.com/PremThakareitm. The Contact page has a form that goes to his inbox. He's open to internships, freelance, and collaborations.",
   },
   {
     keys: ["github", "repo", "code", "open source"],
-    answer:
-      "GitHub: github.com/PremThakareitm. About shows live public stats and recent repositories.",
+    answer: "GitHub: github.com/PremThakareitm. Most project pages have a Source code button.",
   },
   {
     keys: ["where", "location", "based", "live", "mumbai", "nashik", "bangalore"],
     answer:
-      "Prem is in India (Remote). CampusPe is remote Bangalore. University is in Navi Mumbai. Schooling was in Nashik. Contact location is listed as Remote · India.",
+      "Prem is in India (Remote). CampusPe is remote Bangalore. University is in Navi Mumbai. Schooling was in Nashik.",
   },
   {
     keys: ["available", "opportunit", "open to", "hiring", "looking"],
     answer:
-      "Yes — open to internships, freelance, and collaborations. Best reach: the Contact form or premthakare96680@gmail.com.",
+      "Yes, he's open to internships, freelance, and collaborations. Best reach: the Contact form or premthakare96680@gmail.com.",
+  },
+  {
+    keys: ["simple", "technical", "explain", "switch", "understand"],
+    answer:
+      "The Simple / Technical switch at the bottom of the screen rewrites the site. Simple uses everyday words. Technical shows the engineering detail.",
   },
   {
     keys: ["hello", "hi ", "hey", "good morning", "good evening", "namaste"],
     answer:
-      "Hello. Ask about Prem's work, CampusPe, skills, education, resume, or how to get in touch. You can type or use the microphone — replies stay in this chat, with no spoken playback.",
+      "Hello. Ask about Prem's work, CampusPe, skills, education, resume, or how to get in touch. You can type or use the microphone.",
   },
   {
     keys: ["sound", "music", "audio", "tune", "microphone", "mic", "talk"],
     answer:
-      "The speaker in the header plays a soft looping score you can turn on or off. Chat never speaks replies. The mic only listens so you can ask by voice; the answer appears as text.",
+      "The speaker button at the top turns background music on or off. The mic here lets you ask by voice, and the answer appears as text.",
   },
 ];
 
@@ -160,7 +192,10 @@ export const suggestedPrompts = [
 ];
 
 function normalize(input: string) {
-  return ` ${input.toLowerCase().replace(/[^a-z0-9+]+/g, " ").trim()} `;
+  return ` ${input
+    .toLowerCase()
+    .replace(/[^a-z0-9+]+/g, " ")
+    .trim()} `;
 }
 
 export function answerQuestion(input: string) {
@@ -171,8 +206,9 @@ export function answerQuestion(input: string) {
   for (const entry of knowledge) {
     let score = 0;
     for (const key of entry.keys) {
-      const needle = ` ${key} `;
-      if (q.includes(needle) || q.includes(key)) {
+      const needle = ` ${key}`;
+      // Match from the start of a word, so "hey" doesn't match "they".
+      if (q.includes(needle)) {
         score += Math.max(2, key.length);
       }
     }

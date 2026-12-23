@@ -286,10 +286,7 @@
 }
 
 @utility label-xs {
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 500;
+  font-size: 0.875rem;
 }
 
 @utility glass {
@@ -315,6 +312,7 @@
     var(--surface-strong);
   border: 1px solid var(--hairline);
   box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(var(--glass-blur));
   transition:
     transform var(--dur) var(--ease-premium),
     box-shadow var(--dur) var(--ease-premium),
@@ -435,3 +433,12 @@ html.theme-switch::view-transition-new(root) { animation: theme-open 0.6s var(--
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Simple/Technical switch: words re-form in reading order. */
+@media (prefers-reduced-motion: no-preference) {
+  .lens-switch .lens > span > span {
+    display: inline-block;
+    animation: lens-in 0.55s var(--ease-premium) calc(var(--i) * 22ms) both;
+  }
+}
+@keyframes lens-in { from { opacity: 0; filter: blur(8px); transform: translateY(0.35em); } }

@@ -33,7 +33,7 @@ export function ContactForm() {
 
     const endpoints = phpEndpoint ? [phpEndpoint, formSubmit] : [formSubmit];
     let ok = false;
-    let lastError = "Could not send. Try email instead.";
+    let lastError = "The message didn't go through.";
 
     for (const url of endpoints) {
       try {
@@ -42,8 +42,12 @@ export function ContactForm() {
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify(payload),
         });
-        const json = (await res.json().catch(() => ({}))) as { ok?: boolean; success?: string };
-        if (res.ok && json.ok !== false) {
+        const json = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          success?: string | boolean;
+        };
+        // FormSubmit answers 200 with success "false" when it refuses a message.
+        if (res.ok && json.ok !== false && String(json.success ?? true) !== "false") {
           ok = true;
           break;
         }
@@ -68,21 +72,30 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="glass rounded-[24px] p-8">
-        <p className="label-xs text-muted-foreground">Sent</p>
+      <div className="card-surface rounded-[28px] p-8">
+        <p className="display text-2xl text-foreground">Message sent</p>
         <p className="mt-3 text-sm leading-relaxed text-foreground">
-          Message received — Prem will see it in {site.contact.email}.
+          Thank you. I read every message and will reply by email.
         </p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="glass flex flex-col gap-4 rounded-[24px] p-6 sm:p-8">
-      <p className="label-xs text-muted-foreground">Write to Prem</p>
+    <form
+      onSubmit={onSubmit}
+      className="card-surface flex flex-col gap-4 rounded-[28px] p-6 sm:p-8"
+    >
+      <h2 className="display text-2xl text-foreground">Write to me</h2>
       <label className="grid gap-2 text-sm" htmlFor="contact-name">
         <span className="text-foreground">Name</span>
-        <Input id="contact-name" required name="name" autoComplete="name" className="h-11 rounded-2xl" />
+        <Input
+          id="contact-name"
+          required
+          name="name"
+          autoComplete="name"
+          className="h-11 rounded-2xl"
+        />
       </label>
       <label className="grid gap-2 text-sm" htmlFor="contact-email">
         <span className="text-foreground">Email</span>
@@ -109,7 +122,7 @@ export function ContactForm() {
       />
       {status === "error" ? (
         <p className="text-sm text-destructive">
-          {error} Or email{" "}
+          {error} You can email me at{" "}
           <a className="underline" href={`mailto:${site.contact.email}`}>
             {site.contact.email}
           </a>

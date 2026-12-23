@@ -4,9 +4,11 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { PageFrame } from "@/components/layout/PageFrame";
 import { Reveal } from "@/components/motion/Reveal";
 import { ProjectCover } from "@/components/work/ProjectCover";
+import { Lens } from "@/components/system/Lens";
 import { ProjectFlow } from "@/components/work/ProjectFlow";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
+import { useExperience } from "@/hooks/useExperience";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/work/$slug")({
@@ -46,9 +48,9 @@ function ProjectNotFound() {
   return (
     <PageFrame>
       <main className="mx-auto flex min-h-[70vh] max-w-3xl flex-col justify-center px-5 sm:px-8">
-        <h1 className="display text-4xl text-foreground">Room unavailable</h1>
+        <h1 className="display text-4xl text-foreground">Project not found</h1>
         <p className="mt-4 text-sm text-muted-foreground">
-          This project room doesn't exist. Browse the full selection instead.
+          There's no project at this address. All of them are on the Work page.
         </p>
         <Link
           to="/work"
@@ -64,12 +66,17 @@ function ProjectNotFound() {
 function ProjectRoom() {
   const { slug } = Route.useLoaderData();
   const reduce = useReducedMotion();
+  const { lens } = useExperience();
   const { scrollY } = useScroll();
   const drift = useTransform(scrollY, [0, 800], [0, reduce ? 0 : 140]);
   const index = projects.findIndex((p) => p.slug === slug);
   const project = projects[index];
   const next = projects[(index + 1) % projects.length];
   if (!project || !next) return <ProjectNotFound />;
+
+  const { plain } = project;
+  const simple = lens === "simple";
+  const stats = (simple && plain.stats) || project.stats;
 
   return (
     <PageFrame>
@@ -86,7 +93,7 @@ function ProjectRoom() {
           </motion.div>
           <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/45 to-black/25" />
 
-          <div className="mx-auto w-full max-w-[1200px] px-4 pb-10 pt-28 sm:px-8 sm:pb-14">
+          <div className="mx-auto w-full max-w-[1264px] px-4 pb-10 pt-28 sm:px-8 sm:pb-14">
             <Link
               to="/work"
               viewTransition
@@ -125,10 +132,10 @@ function ProjectRoom() {
           </div>
         </header>
 
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
-          {project.stats?.length ? (
+        <div className="mx-auto max-w-[1264px] px-4 sm:px-8">
+          {stats?.length ? (
             <dl className="grid grid-cols-2 gap-x-6 border-b border-hairline lg:grid-cols-4">
-              {project.stats.map((stat) => (
+              {stats.map((stat) => (
                 <div key={stat.label} className="flex flex-col-reverse justify-end py-7 sm:py-9">
                   <dt className="mt-2 text-sm text-muted-foreground">{stat.label}</dt>
                   <dd className="display text-3xl text-foreground sm:text-5xl">{stat.value}</dd>
@@ -140,11 +147,11 @@ function ProjectRoom() {
           <section className="mt-14 grid gap-10 sm:mt-20 lg:grid-cols-[1fr_300px] lg:gap-16">
             <div>
               <p className="display max-w-3xl text-2xl leading-snug text-foreground sm:text-4xl sm:leading-tight">
-                {project.overview}
+                <Lens simple={plain.overview} technical={project.overview} />
               </p>
               <h2 className="mt-12 text-lg font-medium text-foreground">The problem</h2>
               <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
-                {project.problem}
+                <Lens simple={plain.problem ?? project.problem} technical={project.problem} />
               </p>
             </div>
             <aside className="card-surface h-fit rounded-[24px] p-6">
@@ -172,7 +179,7 @@ function ProjectRoom() {
           <section className="card-surface mt-14 rounded-[32px] p-6 sm:mt-20 sm:p-10">
             <h2 className="display text-3xl text-foreground sm:text-4xl">How it works</h2>
             <p className="mb-10 mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
-              {project.architecture}
+              <Lens simple={plain.how} technical={project.architecture} />
             </p>
             <ProjectFlow steps={project.flow} />
           </section>
@@ -193,7 +200,7 @@ function ProjectRoom() {
               </ul>
             </div>
             <ul>
-              {project.implementation.map((item) => (
+              {(simple ? plain.built : project.implementation).map((item) => (
                 <li
                   key={item}
                   className="flex gap-4 border-t border-hairline py-4 text-base leading-relaxed text-foreground/90"
@@ -208,7 +215,7 @@ function ProjectRoom() {
           <Reveal className="mt-14 sm:mt-20">
             <h2 className="text-lg font-medium text-foreground">The result</h2>
             <p className="display mt-3 max-w-4xl text-2xl leading-snug text-foreground sm:text-4xl sm:leading-tight">
-              {project.outcome}
+              <Lens simple={plain.outcome} technical={project.outcome} />
             </p>
           </Reveal>
 

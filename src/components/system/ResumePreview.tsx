@@ -25,7 +25,7 @@ export function ResumePreview({ label = "Preview resume" }: { label?: string }) 
           <div>
             <DialogTitle className="display text-2xl">Resume</DialogTitle>
             <DialogDescription className="mt-1 text-xs text-muted-foreground">
-              Prem Thakare — Full-Stack Developer
+              Prem Thakare, Full-Stack Developer
             </DialogDescription>
           </div>
           <div className="flex flex-wrap gap-2">

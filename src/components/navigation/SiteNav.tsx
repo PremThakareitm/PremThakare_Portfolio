@@ -39,7 +39,7 @@ export function SiteNav() {
         <nav
           aria-label="Primary"
           className={cn(
-            "mx-auto grid max-w-[1400px] grid-cols-[1fr_auto] items-center gap-2 rounded-full border border-hairline transition-all duration-700 ease-[var(--ease-premium)] lg:grid-cols-[1fr_auto_1fr]",
+            "mx-auto grid max-w-[1200px] grid-cols-[1fr_auto] items-center gap-2 rounded-full border border-hairline transition-all duration-700 ease-[var(--ease-premium)] lg:grid-cols-[1fr_auto_1fr]",
             scrolled || colorTheme === "light"
               ? "glass-strong px-2 py-1 shadow-soft sm:px-4 sm:py-2"
               : "bg-transparent px-2 py-1.5 sm:px-4 sm:py-3",
@@ -47,7 +47,7 @@ export function SiteNav() {
         >
           <Link
             to="/"
-            className="justify-self-start pl-1 text-[0.7rem] font-medium tracking-[0.14em] text-foreground sm:text-sm"
+            className="justify-self-start pl-1 text-sm font-medium text-foreground"
           >
             {brand}
           </Link>
@@ -111,7 +111,7 @@ export function SiteNav() {
               className="glass-strong absolute inset-x-3 bottom-3 top-20 flex flex-col rounded-[32px] p-6 shadow-lift"
             >
               <div className="flex items-center justify-between">
-                <span className="text-sm tracking-[0.14em]">{brand}</span>
+                <span className="text-sm font-medium">{brand}</span>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
@@ -146,7 +146,7 @@ export function SiteNav() {
               </ul>
 
               <div className="mt-auto flex flex-col gap-3">
-                <span className="label-xs text-muted-foreground">Atmosphere</span>
+                <span className="label-xs text-muted-foreground">Display and sound</span>
                 <ExperienceControls />
               </div>
             </motion.div>

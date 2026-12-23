@@ -4,6 +4,7 @@ export type Experience = {
   period: string;
   location: string;
   detail?: string;
+  plain?: string;
   highlights?: string[];
 };
 
@@ -11,13 +12,15 @@ export const experience: Experience[] = [
   {
     org: "Edufu Technologies Pvt. Ltd. (CampusPe)",
     role: "Full-Stack Developer Intern",
-    period: "06/2025 – Present",
-    location: "Remote (Bangalore)",
+    period: "Jun 2025 – Present",
+    location: "Remote, Bangalore",
     detail:
       "Contributing across frontend, backend, database, and deployment on an AI-powered placement platform serving 800+ VTU-enrolled students.",
+    plain:
+      "CampusPe helps students find jobs through their college. I built the tool that fills in job applications for them, helped with the rest of the website, and keep it running online.",
     highlights: [
       "Engineered an AI-driven job application automation workflow with Playwright, Node.js, and LLM-based processing.",
-      "Created Auto-Apply flows with Playwright and Ollama — handling dynamic pages, forms, navigation, and contextual automation.",
+      "Created Auto-Apply flows with Playwright and Ollama that handle dynamic pages, forms, and navigation.",
       "Supported CampusPe's full-stack platform for 800+ VTU students across frontend, backend, and application functionality.",
       "Managed deployments on AWS and Microsoft Azure, and maintained CI/CD with GitHub Actions.",
       "Reviewed UI/UX, suggested usability improvements, and collaborated with developers and designers.",
@@ -26,10 +29,12 @@ export const experience: Experience[] = [
   {
     org: "Lets Upgrade",
     role: "Software Development & Engineering Intern",
-    period: "12/2023 – 01/2024",
+    period: "Dec 2023 – Jan 2024",
     location: "Mumbai, Maharashtra",
     detail:
       "Built responsive interfaces and worked with UI/UX teams on usability, accessibility, and web visibility.",
+    plain:
+      "My first internship. I turned designers' drawings into web pages that are easy to use on any screen.",
     highlights: [
       "Developed responsive web interfaces and interactive components focused on usability and engagement.",
       "Translated design requirements into user-friendly experiences with the UI/UX team.",
@@ -41,19 +46,19 @@ export const experience: Experience[] = [
 export const education = [
   {
     org: "ITM Skills University",
-    role: "B.Tech, Computer Science & Engineering — 9.3 CGPA",
-    period: "08/2023 – 2027",
+    role: "B.Tech, Computer Science & Engineering, 9.3 CGPA",
+    period: "Aug 2023 – 2027",
     location: "Navi Mumbai, India",
   },
   {
-    org: "Nashik Cambridge School — CBSE",
-    role: "Higher Secondary Certificate (12th) — 73%",
+    org: "Nashik Cambridge School (CBSE)",
+    role: "Higher Secondary Certificate (12th), 73%",
     period: "2022 – 2023",
     location: "Nashik, India",
   },
   {
-    org: "Nashik Cambridge School — CBSE",
-    role: "Secondary School Certificate (10th) — 87.6%",
+    org: "Nashik Cambridge School (CBSE)",
+    role: "Secondary School Certificate (10th), 87.6%",
     period: "2020 – 2021",
     location: "Nashik, India",
   },

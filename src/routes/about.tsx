@@ -2,14 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { PageFrame } from "@/components/layout/PageFrame";
 import { Reveal } from "@/components/motion/Reveal";
-import {
-  certifications,
-  education,
-  experience,
-  interests,
-  languages,
-} from "@/data/experience";
+import { certifications, education, experience, interests, languages } from "@/data/experience";
 import { skills } from "@/data/skills";
+import { Lens } from "@/components/system/Lens";
+import { useExperience } from "@/hooks/useExperience";
 import { ResumePreview } from "@/components/system/ResumePreview";
 import { GithubStrip } from "@/components/system/GithubStrip";
 import { site } from "@/data/site";
@@ -20,8 +16,7 @@ export const Route = createFileRoute("/about")({
       { title: `About — ${site.name}` },
       {
         name: "description",
-        content:
-          "Prem Thakare — Full-Stack Developer working across AI automation, cloud, and LLM-powered products. Experience, education, and toolkit.",
+        content: "Who Prem Thakare is, where he has worked and studied, and the tools he uses.",
       },
       { property: "og:title", content: `About — ${site.name}` },
       {
@@ -36,18 +31,17 @@ export const Route = createFileRoute("/about")({
 });
 
 function AboutPage() {
+  const { lens } = useExperience();
   return (
     <PageFrame>
-      <main className="mx-auto max-w-[1100px] px-4 pb-24 pt-28 sm:px-8 sm:pt-40">
+      <main className="mx-auto max-w-[1264px] px-4 pb-24 pt-28 sm:px-8 sm:pt-40">
         <Reveal>
           <p className="label-xs text-muted-foreground">About</p>
-          <h1 className="display mt-4 max-w-3xl text-3xl leading-tight text-foreground sm:text-5xl">
-            {site.about.statement}
+          <h1 className="display mt-4 max-w-3xl text-4xl leading-tight text-foreground sm:text-6xl">
+            <Lens simple={site.about.simple} technical={site.about.technical} />
           </h1>
-          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Proficient in React.js, Node.js, Express.js, MongoDB, JavaScript, Playwright,
-            Ollama, AWS, Microsoft Azure, and GitHub Actions. Currently building at
-            CampusPe while finishing B.Tech CSE at ITM Skills University (9.3 CGPA).
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
+            <Lens simple={site.about.bodySimple} technical={site.about.bodyTechnical} />
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <ResumePreview />
@@ -62,34 +56,34 @@ function AboutPage() {
           </div>
         </Reveal>
 
-        <section className="mt-16">
-          <h2 className="label-xs text-muted-foreground">GitHub</h2>
-          <div className="mt-6">
-            <GithubStrip />
-          </div>
-        </section>
-
-        <section className="mt-16">
-          <h2 className="label-xs text-muted-foreground">Experience</h2>
+        <section className="mt-20">
+          <h2 className="display text-3xl text-foreground sm:text-4xl">Where I've worked</h2>
           <ul className="mt-6 flex flex-col">
             {experience.map((item, i) => (
-              <Reveal as="li" key={item.org} delay={i * 0.06} className="border-t border-hairline py-7">
+              <Reveal
+                as="li"
+                key={item.org}
+                delay={i * 0.06}
+                className="border-t border-hairline py-7"
+              >
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <h3 className="text-lg text-foreground">{item.role}</h3>
-                  <span className="label-xs text-muted-foreground">{item.period}</span>
+                  <span className="text-sm text-muted-foreground">{item.period}</span>
                 </div>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {item.org} · {item.location}
+                  {item.org}, {item.location}
                 </p>
                 {item.detail ? (
-                  <p className="mt-3 max-w-2xl text-sm text-muted-foreground">{item.detail}</p>
+                  <p className="mt-3 max-w-2xl text-base leading-relaxed text-foreground/85">
+                    <Lens simple={item.plain ?? item.detail} technical={item.detail} />
+                  </p>
                 ) : null}
-                {item.highlights?.length ? (
-                  <ul className="mt-4 max-w-2xl space-y-2">
+                {lens === "technical" && item.highlights?.length ? (
+                  <ul className="mt-4 max-w-2xl space-y-2 pl-5">
                     {item.highlights.map((line) => (
                       <li
                         key={line}
-                        className="text-sm leading-relaxed text-muted-foreground before:mr-3 before:text-foreground/40 before:content-['—']"
+                        className="text-sm leading-relaxed text-muted-foreground list-disc marker:text-foreground/40"
                       >
                         {line}
                       </li>
@@ -101,26 +95,57 @@ function AboutPage() {
           </ul>
         </section>
 
-        <section className="mt-14">
-          <h2 className="label-xs text-muted-foreground">Education</h2>
+        <section className="mt-20">
+          <h2 className="display text-3xl text-foreground sm:text-4xl">Where I've studied</h2>
           <ul className="mt-6 flex flex-col">
             {education.map((item, i) => (
-              <Reveal as="li" key={`${item.org}-${item.role}`} delay={i * 0.05} className="border-t border-hairline py-6">
+              <Reveal
+                as="li"
+                key={`${item.org}-${item.role}`}
+                delay={i * 0.05}
+                className="border-t border-hairline py-6"
+              >
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <h3 className="text-lg text-foreground">{item.role}</h3>
-                  <span className="label-xs text-muted-foreground">{item.period}</span>
+                  <span className="text-sm text-muted-foreground">{item.period}</span>
                 </div>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {item.org} · {item.location}
+                  {item.org}, {item.location}
                 </p>
               </Reveal>
             ))}
           </ul>
         </section>
 
-        <section className="mt-14 grid gap-5 sm:grid-cols-2">
+        <section className="mt-20">
+          <h2 className="display text-3xl text-foreground sm:text-4xl">What I work with</h2>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {skills.map((cluster, i) => (
+              <Reveal
+                key={cluster.label}
+                delay={i * 0.04}
+                className="glass rounded-[24px] border border-hairline p-5"
+              >
+                <h3 className="text-base font-medium text-foreground">{cluster.label}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{cluster.plain}</p>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {cluster.items.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-full border border-hairline px-3 py-1 text-[0.7rem] text-muted-foreground"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-20 grid gap-5 sm:grid-cols-2">
           <Reveal className="glass rounded-[24px] p-6">
-            <h2 className="label-xs text-muted-foreground">Certifications</h2>
+            <h2 className="text-lg font-medium text-foreground">Certifications</h2>
             <ul className="mt-4 space-y-3">
               {certifications.map((item) => (
                 <li key={item} className="text-sm text-foreground">
@@ -130,7 +155,7 @@ function AboutPage() {
             </ul>
           </Reveal>
           <Reveal delay={0.08} className="glass rounded-[24px] p-6">
-            <h2 className="label-xs text-muted-foreground">Languages</h2>
+            <h2 className="text-lg font-medium text-foreground">Languages</h2>
             <ul className="mt-4 flex flex-wrap gap-2">
               {languages.map((item) => (
                 <li
@@ -141,7 +166,7 @@ function AboutPage() {
                 </li>
               ))}
             </ul>
-            <h2 className="label-xs mt-8 text-muted-foreground">Interests</h2>
+            <h2 className="mt-8 text-lg font-medium text-foreground">Interests</h2>
             <ul className="mt-4 flex flex-wrap gap-2">
               {interests.map((item) => (
                 <li
@@ -155,28 +180,10 @@ function AboutPage() {
           </Reveal>
         </section>
 
-        <section className="mt-14">
-          <h2 className="label-xs text-muted-foreground">Toolkit</h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {skills.map((cluster, i) => (
-              <Reveal
-                key={cluster.label}
-                delay={i * 0.04}
-                className="glass rounded-[24px] border border-hairline p-5"
-              >
-                <h3 className="text-sm text-foreground">{cluster.label}</h3>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {cluster.items.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-full border border-hairline px-3 py-1 text-[0.7rem] text-muted-foreground"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
+        <section className="mt-20">
+          <h2 className="display text-3xl text-foreground sm:text-4xl">My code</h2>
+          <div className="mt-6">
+            <GithubStrip />
           </div>
         </section>
       </main>

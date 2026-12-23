@@ -14,14 +14,18 @@ import { playUiSound, startAmbient, stopAmbient } from "@/lib/audio-engine";
 export type VisualMode = "cinematic";
 export type ColorTheme = "light" | "dark";
 export type TextScale = "default" | "large";
+/** How the site explains itself: everyday words, or engineering detail. */
+export type Lens = "simple" | "technical";
 
 type Ctx = {
   visualMode: VisualMode;
   colorTheme: ColorTheme;
   soundOn: boolean;
   textScale: TextScale;
+  lens: Lens;
   mounted: boolean;
   setColorTheme: (t: ColorTheme) => void;
+  setLens: (l: Lens) => void;
   toggleSound: () => void;
   toggleTextScale: () => void;
   play: (name: "click" | "transition") => void;
@@ -31,6 +35,7 @@ const KEYS = {
   theme: "prem.color-theme",
   sound: "prem.sound",
   text: "prem.text-scale",
+  lens: "prem.lens",
 };
 
 const ExperienceContext = createContext<Ctx | null>(null);
@@ -40,6 +45,7 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
   const [colorTheme, setColorThemeState] = useState<ColorTheme>("dark");
   const [soundOn, setSoundOn] = useState(false);
   const [textScale, setTextScale] = useState<TextScale>("default");
+  const [lens, setLensState] = useState<Lens>("simple");
   const [mounted, setMounted] = useState(false);
 
   // Restore persisted preferences on the client only.
@@ -51,6 +57,7 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
       if (t === "light" || t === "dark") setColorThemeState(t);
       if (s === "on") setSoundOn(true);
       if (x === "large") setTextScale("large");
+      if (localStorage.getItem(KEYS.lens) === "technical") setLensState("technical");
       localStorage.removeItem("prem.visual-mode");
     } catch {
       /* storage unavailable — keep defaults */
@@ -87,6 +94,19 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
     }
     try {
       localStorage.setItem(KEYS.theme, t);
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  const setLens = useCallback((l: Lens) => {
+    setLensState(l);
+    // Words only animate during a switch, not on every page load.
+    const root = document.documentElement;
+    root.classList.add("lens-switch");
+    window.setTimeout(() => root.classList.remove("lens-switch"), 1400);
+    try {
+      localStorage.setItem(KEYS.lens, l);
     } catch {
       /* ignore */
     }
@@ -139,8 +159,10 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
       colorTheme,
       soundOn,
       textScale,
+      lens,
       mounted,
       setColorTheme,
+      setLens,
       toggleSound,
       toggleTextScale,
       play,
@@ -150,17 +172,17 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
       colorTheme,
       soundOn,
       textScale,
+      lens,
       mounted,
       setColorTheme,
+      setLens,
       toggleSound,
       toggleTextScale,
       play,
     ],
   );
 
-  return (
-    <ExperienceContext.Provider value={value}>{children}</ExperienceContext.Provider>
-  );
+  return <ExperienceContext.Provider value={value}>{children}</ExperienceContext.Provider>;
 }
 
 export function useExperience() {

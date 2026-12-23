@@ -11,7 +11,7 @@ export function SkipLinks() {
         href="#site-chat"
         className="absolute top-12 -translate-y-[220%] rounded-full bg-foreground px-4 py-2 text-sm text-background shadow-lift transition-transform focus:translate-y-0"
       >
-        Skip to voice guide
+        Skip to chat
       </a>
     </nav>
   );

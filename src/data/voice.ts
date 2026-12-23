@@ -1,6 +1,5 @@
 export const pageSummaries: Record<string, string> = {
-  "/":
-    "Welcome to Prem Thakare's portfolio. Prem is a full-stack developer working in AI automation, cloud, and product engineering. Featured work is CampusPe, an AI placement platform serving over eight hundred VTU students. Use the rooms below to explore work, about, lab, and contact. You can also open the chat for a short briefing.",
+  "/": "Welcome to Prem Thakare's portfolio. Prem is a full-stack developer working in AI automation, cloud, and product engineering. Featured work is CampusPe, an AI placement platform serving over eight hundred VTU students. Use the rooms below to explore work, about, lab, and contact. You can also open the chat for a short briefing.",
   "/work":
     "This is the work room. It collects Prem's AI and machine learning projects, full-stack apps, and freelance sites. Filter by type to narrow the list. Open any room for the problem, implementation, and outcome.",
   "/about":

@@ -7,7 +7,7 @@ import { getSpeechRecognitionCtor, voiceInputSupported } from "@/lib/speech";
 
 const welcome: ChatTurn = {
   role: "bot",
-  text: "Hi — ask about Prem's work, CampusPe, skills, education, or how to reach him. Type, or tap the mic. Answers stay in this chat.",
+  text: "Hi! Ask me about Prem's projects, skills, education, or how to reach him. Type, or tap the mic.",
 };
 
 export function ChatBot() {
@@ -130,7 +130,7 @@ export function ChatBot() {
           >
             <div className="flex items-center justify-between border-b border-hairline px-4 py-3">
               <div>
-                <p className="label-xs text-muted-foreground">Guide</p>
+                <p className="label-xs text-muted-foreground">Chat</p>
                 <p id="chat-title" className="text-sm text-foreground">
                   Ask about Prem
                 </p>
@@ -240,7 +240,7 @@ export function ChatBot() {
         type="button"
         aria-expanded={open}
         aria-controls="site-chat"
-        aria-label={open ? "Close guide" : "Open guide — type or speak"}
+        aria-label={open ? "Close chat" : "Open chat"}
         onClick={() => {
           play("click");
           if (open) {
