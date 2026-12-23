@@ -22,6 +22,12 @@ export function GlassCursor() {
       x.set(e.clientX);
       y.set(e.clientY);
       const el = e.target as HTMLElement | null;
+      const card = el?.closest<HTMLElement>(".card-surface");
+      if (card) {
+        const box = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - box.left}px`);
+        card.style.setProperty("--my", `${e.clientY - box.top}px`);
+      }
       setActive(Boolean(el?.closest("a,button,[data-cursor-target]")));
     };
     window.addEventListener("pointermove", move, { passive: true });

@@ -34,6 +34,46 @@ const knowledge: Entry[] = [
       "GrabOn is a team food-delivery web app (React, Firebase, Figma, Node, MongoDB) with real-time cart and menu, following a Swiggy-style flow.",
   },
   {
+    keys: ["explaininspect", "defect", "yolo", "grad cam", "computer vision"],
+    answer:
+      "ExplainInspect AI finds manufacturing defects in photos and shows the evidence behind each decision, using YOLOv8, SAM, Grad-CAM, SHAP, and LIME. Its classifier reached F1 0.965 on 117 held-out images.",
+  },
+  {
+    keys: ["disaster", "tweet", "emergency", "triage"],
+    answer:
+      "Disaster Tweet Triage flags posts about real emergencies for a person to verify. It catches 85.9% of real disasters at its chosen threshold and runs entirely in the browser.",
+  },
+  {
+    keys: ["llm inference", "inference service", "fastapi", "rate limit"],
+    answer:
+      "LLM Inference Service is a FastAPI backend that puts keys, validation, rate limits, timeouts, and metrics in front of Ollama or a local Hugging Face model.",
+  },
+  {
+    keys: ["startupfund", "startup fund", "funding", "mlops", "mlflow", "xgboost"],
+    answer:
+      "StartupFund AI is an end-to-end ML pipeline for startup funding: DVC, MLflow, SHAP, FastAPI, Streamlit, Docker, and drift checks.",
+  },
+  {
+    keys: ["mailmind", "mail mind", "phishing", "email classification", "spam"],
+    answer:
+      "MailMind sorts email into six classes, flags phishing, and finds similar messages. It compares scikit-learn models with a TensorFlow BiLSTM.",
+  },
+  {
+    keys: ["resume generator", "resume builder"],
+    answer:
+      "AI Resume Generator turns a plain description of your experience into a structured, job-tailored resume. It uses React, Spring Boot, and Mistral through Ollama.",
+  },
+  {
+    keys: ["restaurant", "digital menu", "bites", "flutter"],
+    answer:
+      "Bites & Brilliance is a restaurant menu and ordering app built in Flutter for Android, iOS, and web, with an Express API.",
+  },
+  {
+    keys: ["machine learning", "ai project", "ml project", "ai ml", "data science", "deep learning"],
+    answer:
+      "Prem's AI work: CampusPe (Auto-Apply and AI resumes), ExplainInspect AI (defect inspection), Disaster Tweet Triage (NLP), LLM Inference Service (FastAPI), StartupFund AI (MLOps), MailMind (phishing detection), and AI Resume Generator. Filter Work by AI & ML to see them.",
+  },
+  {
     keys: ["who is prem", "who are you", "about prem", "tell me about", "yourself", "intro"],
     answer:
       "Prem Thakare is a full-stack developer focused on AI automation, LLMs, and cloud. He's a Full-Stack Developer Intern at CampusPe (Edufu) since June 2025, and a B.Tech CSE student at ITM Skills University (9.3 CGPA, 2023–2027, Navi Mumbai). Open to internships, freelance, and collaborations.",
@@ -56,7 +96,7 @@ const knowledge: Entry[] = [
   {
     keys: ["project", "portfolio", "built", "shipped"],
     answer:
-      "Selected work: CampusPe (AI placement), MICEKart (travel/events), Shivai Masale (brand site), Nakoda Overseas (export site, not live), Livspace Clone (capstone), GrabOn (food delivery). The Work page has a room for each.",
+      "Selected work: CampusPe, ExplainInspect AI, Disaster Tweet Triage, LLM Inference Service, StartupFund AI, MailMind, and AI Resume Generator on the AI side; Livspace Clone, Bites & Brilliance, and GrabOn for full-stack; MICEKart, Shivai Masale, and Nakoda Overseas as freelance. The Work page has a room for each.",
   },
   {
     keys: ["education", "college", "university", "cgpa", "itm", "school", "study", "degree", "graduate"],

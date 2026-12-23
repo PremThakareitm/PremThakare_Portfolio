@@ -71,7 +71,7 @@ export function CinematicBackground() {
             ? "absolute inset-0 bg-linear-to-b from-[#07111C]/60 via-[#0B1724]/40 to-[#07111C]/78"
             : scene === "home"
               ? "absolute inset-0 bg-linear-to-b from-[#EDE4D4]/58 via-[#EDE4D4]/42 to-[#D8CCB8]/72"
-              : "absolute inset-0 bg-linear-to-b from-[#F6F0E6]/92 via-[#F3EBDD]/90 to-[#E8DCC8]/94"
+              : "absolute inset-0 bg-linear-to-b from-[#F6F0E6]/78 via-[#F3EBDD]/74 to-[#E8DCC8]/86"
         }
       />
       <div className="grain absolute inset-0" />

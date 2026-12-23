@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { ReactNode } from "react";
 
 export function Reveal({
@@ -14,14 +14,8 @@ export function Reveal({
   className?: string;
   as?: "div" | "section" | "li" | "header" | "article";
 }) {
-  const reduce = useReducedMotion();
   const duration = 0.65;
   const MotionTag = motion[as];
-
-  if (reduce) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
 
   return (
     <MotionTag

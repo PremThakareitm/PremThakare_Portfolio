@@ -12,6 +12,21 @@ export const skills: SkillCluster[] = [
     items: ["OpenAI API", "Claude API", "Ollama", "LLMs", "Playwright", "Browser Automation"],
   },
   {
+    label: "Machine Learning",
+    items: [
+      "scikit-learn",
+      "TensorFlow",
+      "XGBoost",
+      "YOLOv8",
+      "SHAP",
+      "MLflow",
+      "DVC",
+      "FastAPI",
+      "Docker",
+      "Streamlit",
+    ],
+  },
+  {
     label: "Cloud & DevOps",
     items: ["AWS", "Microsoft Azure", "GitHub", "GitHub Actions", "Bunny.net", "Web Hosting"],
   },

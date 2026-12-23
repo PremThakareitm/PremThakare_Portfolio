@@ -305,7 +305,14 @@
 }
 
 @utility card-surface {
-  background: var(--surface-strong);
+  /* Soft light under the pointer; --mx/--my come from GlassCursor. */
+  background:
+    radial-gradient(
+      380px circle at var(--mx, -400px) var(--my, -400px),
+      color-mix(in oklab, var(--color-primary) 16%, transparent),
+      transparent
+    ),
+    var(--surface-strong);
   border: 1px solid var(--hairline);
   box-shadow: var(--shadow-soft);
   transition:
@@ -348,4 +355,83 @@ html[data-text="large"] {
     --muted-foreground: oklch(0.88 0.01 250);
     --hairline: oklch(1 0 0 / 28%);
   }
+}
+
+/* ---------- Project covers and rooms ---------- */
+
+/* --tone is the project's own colour: bright on dark art, deeper on the light theme. */
+[data-tone] { --h: 250; --c: 0.12; --tone: oklch(0.5 var(--c) var(--h)); }
+.dark [data-tone], .art-stage[data-tone] { --tone: oklch(0.76 var(--c) var(--h)); }
+[data-tone="slate"] { --h: 215; --c: 0.08; }
+[data-tone="warm"] { --h: 50; }
+[data-tone="green"] { --h: 158; }
+[data-tone="clay"] { --h: 30; --c: 0.15; }
+[data-tone="amber"] { --h: 75; }
+[data-tone="violet"] { --h: 300; }
+
+.art-stage {
+  --line: oklch(1 0 0 / 28%);
+  background:
+    radial-gradient(90% 120% at 75% 10%, oklch(0.42 var(--c) var(--h) / 75%), transparent 65%),
+    oklch(0.19 0.035 var(--h));
+}
+
+.flow { position: relative; display: grid; gap: 1.75rem; }
+.flow li { position: relative; padding-left: 2.25rem; }
+.flow-node {
+  position: absolute; left: 0; top: 0.3rem; z-index: 1;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--tone);
+}
+.flow li:not(:last-child)::before,
+.flow li:not(:last-child)::after {
+  content: ""; position: absolute;
+  left: 6px; top: 0.8rem; width: 2px; height: calc(100% + 1.75rem);
+  background: color-mix(in oklab, var(--tone) 30%, transparent);
+}
+.flow li:not(:last-child)::after { background: var(--tone); transform: scaleY(0); transform-origin: top; }
+
+@media (min-width: 1024px) {
+  .flow { grid-template-columns: repeat(var(--n), 1fr); gap: 0; }
+  .flow li { padding: 2.25rem 1.5rem 0 0; }
+  .flow-node { top: 0; }
+  .flow li:not(:last-child)::before,
+  .flow li:not(:last-child)::after { left: 0; top: 6px; width: 100%; height: 2px; }
+  .flow li:not(:last-child)::after { transform: scaleX(0); transform-origin: left; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-art .art-pulse { animation: art-pulse 4.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .project-art .art-dash { animation: art-dash 3s linear infinite; }
+  .project-art .art-scan { animation: art-scan 5s ease-in-out infinite alternate; }
+  .project-art .art-grow { animation: art-grow 1s var(--ease-premium) both; }
+  .flow-node { animation: flow-node calc(var(--n) * 0.9s + 1.5s) linear calc(var(--i) * 0.9s) infinite; }
+  .flow li::after { animation: flow-y calc(var(--n) * 0.9s + 1.5s) linear calc(var(--i) * 0.9s) infinite; }
+  @media (min-width: 1024px) { .flow li::after { animation-name: flow-x; } }
+
+  .rise { display: inline-block; overflow: clip; overflow-clip-margin: 0.12em; vertical-align: bottom; }
+  .rise > span { display: inline-block; animation: rise 0.9s var(--ease-premium) calc(0.2s + var(--i) * 0.07s) both; }
+}
+@keyframes art-pulse { 50% { opacity: 0.45; transform: scale(0.88); } }
+@keyframes art-dash { to { stroke-dashoffset: -208; } }
+@keyframes art-scan { to { transform: translateY(360px); } }
+@keyframes art-grow { from { transform: scaleX(0); } }
+@keyframes flow-node {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--tone) 60%, transparent); }
+  14%, 100% { box-shadow: 0 0 0 14px transparent; }
+}
+@keyframes flow-x { 0% { transform: scaleX(0); opacity: 1; } 16%, 70% { transform: scaleX(1); opacity: 1; } 85%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes flow-y { 0% { transform: scaleY(0); opacity: 1; } 16%, 70% { transform: scaleY(1); opacity: 1; } 85%, 100% { transform: scaleY(1); opacity: 0; } }
+@keyframes rise { from { transform: translateY(105%); } }
+
+/* Card cover grows into the project hero; theme change opens from the switch. */
+::view-transition-group(*) { animation-duration: 0.5s; animation-timing-function: var(--ease-premium); }
+html.theme-switch::view-transition-old(root) { animation: none; }
+html.theme-switch::view-transition-new(root) { animation: theme-open 0.6s var(--ease-premium); mix-blend-mode: normal; }
+@keyframes theme-open {
+  from { clip-path: circle(0 at var(--tx, 100%) var(--ty, 0)); }
+  to { clip-path: circle(150vmax at var(--tx, 100%) var(--ty, 0)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

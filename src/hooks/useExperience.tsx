@@ -3,10 +3,12 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useState,
   type ReactNode,
 } from "react";
+import { flushSync } from "react-dom";
 import { playUiSound, startAmbient, stopAmbient } from "@/lib/audio-engine";
 
 export type VisualMode = "cinematic";
@@ -56,7 +58,8 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
     setMounted(true);
   }, []);
 
-  useEffect(() => {
+  // Layout effect so the class changes inside the view transition snapshot.
+  useLayoutEffect(() => {
     const root = document.documentElement;
     root.dataset["mode"] = visualMode;
     root.dataset["text"] = textScale;
@@ -65,7 +68,23 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
   }, [visualMode, colorTheme, textScale]);
 
   const setColorTheme = useCallback((t: ColorTheme) => {
-    setColorThemeState(t);
+    const root = document.documentElement;
+    if (
+      document.startViewTransition &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      root.classList.contains("dark") !== (t === "dark")
+    ) {
+      const box = document.activeElement?.getBoundingClientRect();
+      if (box?.width) {
+        root.style.setProperty("--tx", `${box.left + box.width / 2}px`);
+        root.style.setProperty("--ty", `${box.top + box.height / 2}px`);
+      }
+      root.classList.add("theme-switch");
+      const change = document.startViewTransition(() => flushSync(() => setColorThemeState(t)));
+      void change.finished.finally(() => root.classList.remove("theme-switch"));
+    } else {
+      setColorThemeState(t);
+    }
     try {
       localStorage.setItem(KEYS.theme, t);
     } catch {

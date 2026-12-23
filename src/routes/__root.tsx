@@ -8,6 +8,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { MotionConfig } from "motion/react";
 
 import appCss from "../styles.css?url";
 import { ExperienceProvider } from "@/hooks/useExperience";
@@ -133,14 +134,17 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <ExperienceProvider>
-        <SkipLinks />
-        <CinematicBackground />
-        <ScrollProgress />
-        <GlassCursor />
-        <IntroSequence />
-        <ChatBot />
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
+        {/* Reduced motion is handled here so server and client render the same markup. */}
+        <MotionConfig reducedMotion="user">
+          <SkipLinks />
+          <CinematicBackground />
+          <ScrollProgress />
+          <GlassCursor />
+          <IntroSequence />
+          <ChatBot />
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </MotionConfig>
       </ExperienceProvider>
     </QueryClientProvider>
   );

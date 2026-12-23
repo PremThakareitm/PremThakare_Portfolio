@@ -1,9 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion, useReducedMotion } from "motion/react";
+import type { CSSProperties } from "react";
+import { motion } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SiteNav } from "@/components/navigation/SiteNav";
 import { Reveal } from "@/components/motion/Reveal";
 import { MediaPlaceholder } from "@/components/media/MediaPlaceholder";
+import { ProjectCard } from "@/components/work/ProjectCard";
+import { ProjectCover } from "@/components/work/ProjectCover";
 import { ResumePreview } from "@/components/system/ResumePreview";
 import { site } from "@/data/site";
 import { projects } from "@/data/projects";
@@ -31,16 +34,17 @@ const rooms = [
     label: "Work",
     to: "/work" as const,
     category: "Products & systems",
-    copy: "CampusPe, freelance sites, and full-stack platforms shipped for teams and businesses.",
-    items: ["CampusPe", "MICEKart", "Shivai Masale", "Nakoda Overseas", "Livspace Clone", "GrabOn"],
+    copy: "Every project, from AI systems to freelance sites shipped for businesses.",
+    items: ["CampusPe", "ExplainInspect AI", "LLM Inference Service", "StartupFund AI", "MICEKart", "Livspace Clone"],
     tone: "blue",
     span: "lg:col-span-2 lg:row-span-2",
   },
   {
     label: "AI / Automation",
     to: "/work" as const,
+    search: { type: "ai" as const },
     category: "Applied intelligence",
-    copy: "Playwright Auto-Apply, Ollama, OpenAI, and Claude inside real product workflows.",
+    copy: "Computer vision, NLP, MLOps, and LLM services, plus browser automation in production.",
     tone: "slate",
     span: "lg:col-span-2",
   },
@@ -93,6 +97,7 @@ function Home() {
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <FeaturedProject />
+        <AiProjects />
         <Rooms />
         <SkillsPreview />
         <ContactStrip />
@@ -110,19 +115,11 @@ function Home() {
 }
 
 function Hero() {
-  const reduce = useReducedMotion();
-  const step = (i: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 12 },
-          animate: { opacity: 1, y: 0 },
-          transition: {
-            duration: 0.7,
-            delay: 0.18 + i * 0.08,
-            ease,
-          },
-        };
+  const step = (i: number) => ({
+    initial: { opacity: 0, y: 12 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.7, delay: 0.18 + i * 0.08, ease },
+  });
 
   return (
     <section className="relative flex min-h-[100svh] items-center px-4 pb-16 pt-28 sm:px-8 sm:pb-20 sm:pt-32">
@@ -131,15 +128,16 @@ function Hero() {
           {site.hero.eyebrow}
         </motion.p>
 
-        <motion.h1
-          {...step(1)}
+        <h1
           className="display mt-6 max-w-[18ch] text-balance leading-[0.95] text-foreground"
           style={{ fontSize: "clamp(2.15rem, 9vw, 6.5rem)" }}
         >
-          {site.hero.heading[0]}
+          <Rise text={site.hero.heading[0] ?? ""} />
           <br />
-          <span className="italic opacity-90">{site.hero.heading[1]}</span>
-        </motion.h1>
+          <span className="italic opacity-90">
+            <Rise text={site.hero.heading[1] ?? ""} from={5} />
+          </span>
+        </h1>
 
         <motion.p
           {...step(2)}
@@ -186,6 +184,61 @@ function Hero() {
   );
 }
 
+/** Headline words rise into place one after another. */
+function Rise({ text, from = 0 }: { text: string; from?: number }) {
+  return text.split(" ").map((word, i) => (
+    <span key={word}>
+      {i ? " " : null}
+      <span className="rise">
+        <span style={{ "--i": from + i } as CSSProperties}>{word}</span>
+      </span>
+    </span>
+  ));
+}
+
+const aiSlugs = ["explaininspect-ai", "disaster-tweet-triage", "llm-inference-service"];
+
+function AiProjects() {
+  return (
+    <section className="px-4 pb-16 sm:px-8 sm:pb-28">
+      <div className="mx-auto max-w-[1400px]">
+        <Reveal className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <h2 className="display max-w-2xl text-3xl text-foreground sm:text-5xl">
+              Models that show their work.
+            </h2>
+            <p className="mt-4 max-w-xl text-sm text-muted-foreground">
+              Recent machine learning and LLM projects, each with code you can read.
+            </p>
+          </div>
+          <Link
+            to="/work"
+            search={{ type: "ai" }}
+            className="glass inline-flex min-h-11 items-center gap-2 rounded-full px-6 text-sm text-foreground"
+          >
+            All AI & ML projects
+            <ArrowRight className="size-4" />
+          </Link>
+        </Reveal>
+        <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {projects
+            .filter((p) => aiSlugs.includes(p.slug))
+            .map((project, i) => (
+              <Reveal
+                as="li"
+                key={project.slug}
+                delay={i * 0.08}
+                className={cn(i === 2 && "md:max-lg:col-span-2")}
+              >
+                <ProjectCard project={project} />
+              </Reveal>
+            ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function FeaturedProject() {
   const featured = projects.find((p) => p.featured) ?? projects[0];
   if (!featured) return null;
@@ -199,8 +252,10 @@ function FeaturedProject() {
           className="group card-surface block overflow-hidden rounded-[36px] transition-all duration-700 ease-[var(--ease-premium)] hover:scale-[1.008] hover:shadow-lift"
         >
           <div className="grid lg:grid-cols-[1.05fr_1fr]">
-            <div className="flex flex-col justify-between gap-8 border-b border-hairline p-7 sm:p-10 lg:border-b-0 lg:border-r">
-              <p className="label-xs text-muted-foreground">Featured</p>
+            <div className="relative isolate flex flex-col justify-between gap-8 overflow-hidden p-7 text-white sm:p-10">
+              <ProjectCover project={featured} className="absolute inset-0 -z-10" />
+              <div className="absolute inset-0 -z-10 bg-black/55" />
+              <p className="label-xs text-white/75">Featured</p>
               <ul className="grid gap-0 sm:grid-cols-2">
                 {(featured.stats ?? []).map((stat, i) => (
                   <motion.li
@@ -209,16 +264,16 @@ function FeaturedProject() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.08 * i, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className="border-t border-hairline py-5 pr-4"
+                    className="border-t border-white/25 py-5 pr-4"
                   >
-                    <p className="display text-3xl text-foreground sm:text-4xl">{stat.value}</p>
-                    <p className="mt-1.5 text-[0.75rem] leading-snug text-muted-foreground">
+                    <p className="display text-3xl sm:text-4xl">{stat.value}</p>
+                    <p className="mt-1.5 text-[0.75rem] leading-snug text-white/80">
                       {stat.label}
                     </p>
                   </motion.li>
                 ))}
               </ul>
-              <p className="label-xs text-muted-foreground">{featured.category}</p>
+              <p className="label-xs text-white/75">{featured.category}</p>
             </div>
             <div className="flex flex-col justify-between gap-8 p-7 sm:p-10">
               <div>
@@ -275,6 +330,7 @@ function Rooms() {
             <Reveal as="li" key={room.label} delay={i * 0.05} className={cn(room.span)}>
               <Link
                 to={room.to}
+                search={room.search ?? {}}
                 className="group card-surface relative flex size-full flex-col justify-between overflow-hidden rounded-[24px] p-5 transition-all duration-500 ease-[var(--ease-premium)] hover:scale-[1.012] hover:shadow-lift sm:p-6"
               >
                 <MediaPlaceholder
