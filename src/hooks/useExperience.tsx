@@ -67,12 +67,14 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
 
   // Layout effect so the class changes inside the view transition snapshot.
   useLayoutEffect(() => {
+    // Until preferences are read, the inline script in __root.tsx owns the class.
+    if (!mounted) return;
     const root = document.documentElement;
     root.dataset["mode"] = visualMode;
     root.dataset["text"] = textScale;
     root.classList.toggle("dark", colorTheme === "dark");
     root.style.colorScheme = colorTheme;
-  }, [visualMode, colorTheme, textScale]);
+  }, [mounted, visualMode, colorTheme, textScale]);
 
   const setColorTheme = useCallback((t: ColorTheme) => {
     const root = document.documentElement;

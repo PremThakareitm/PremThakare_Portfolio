@@ -80,32 +80,32 @@ function ProjectRoom() {
 
   return (
     <PageFrame>
-      <main key={slug} data-tone={project.media.tone} className="pb-24">
-        <header className="relative isolate flex min-h-[78svh] flex-col justify-end overflow-hidden text-white">
+      <main key={slug} data-tone={project.tone} className="pb-24">
+        <header className="relative isolate flex min-h-[78svh] flex-col justify-end overflow-hidden text-foreground">
           <motion.div
             style={{ y: drift, viewTransitionName: `cover-${slug}` }}
             className="absolute inset-0 -z-10"
           >
             <ProjectCover
               project={project}
-              className="size-full lg:[&_.project-art]:translate-x-[20%]"
+              className="size-full max-lg:[&_.project-art]:h-3/5 lg:[&_.project-art]:translate-x-[20%]"
             />
           </motion.div>
-          <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/45 to-black/25" />
+          <div className="absolute inset-0 -z-10 bg-linear-to-t from-background via-background/55 to-transparent" />
 
           <div className="mx-auto w-full max-w-[1264px] px-4 pb-10 pt-28 sm:px-8 sm:pb-14">
             <Link
               to="/work"
               viewTransition
-              className="inline-flex min-h-11 items-center gap-2 text-sm text-white/85 transition-colors hover:text-white"
+              className="inline-flex min-h-11 items-center gap-2 text-sm text-foreground/85 transition-colors hover:text-foreground"
             >
               <ArrowLeft className="size-4" /> All work
             </Link>
-            <p className="mt-6 text-sm text-white/80">{project.category}</p>
+            <p className="mt-6 text-sm text-foreground/80">{project.category}</p>
             <h1 className="display mt-2 text-balance text-5xl sm:text-7xl lg:text-8xl">
               {project.title}
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/90 sm:text-lg">
               {project.description}
             </p>
             {project.links?.length ? (
@@ -119,8 +119,8 @@ function ProjectRoom() {
                     className={cn(
                       "group inline-flex min-h-11 items-center gap-2 rounded-full px-6 text-sm font-medium transition-colors duration-300",
                       i === 0
-                        ? "bg-white text-black hover:bg-white/85"
-                        : "border border-white/40 bg-black/25 hover:bg-white/15",
+                        ? "bg-foreground text-background hover:bg-foreground/85"
+                        : "border border-foreground/40 bg-background/40 hover:bg-foreground/10",
                     )}
                   >
                     {l.label}
@@ -223,7 +223,7 @@ function ProjectRoom() {
             to="/work/$slug"
             params={{ slug: next.slug }}
             viewTransition
-            className="group relative isolate mt-16 flex min-h-64 flex-col justify-end overflow-hidden rounded-[32px] p-7 text-white sm:mt-24 sm:min-h-80 sm:p-10"
+            className="group relative isolate mt-16 flex min-h-64 flex-col justify-end overflow-hidden rounded-[32px] p-7 text-foreground sm:mt-24 sm:min-h-80 sm:p-10"
           >
             <div
               className="absolute inset-0 -z-10"
@@ -231,8 +231,8 @@ function ProjectRoom() {
             >
               <ProjectCover project={next} className="size-full" />
             </div>
-            <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/85 to-black/20" />
-            <span className="text-sm text-white/80">Next project</span>
+            <div className="absolute inset-0 -z-10 bg-linear-to-t from-background to-transparent" />
+            <span className="text-sm text-foreground/80">Next project</span>
             <span className="display mt-2 flex items-center justify-between gap-4 text-4xl sm:text-6xl">
               {next.title}
               <ArrowRight className="size-7 shrink-0 transition-transform duration-500 ease-[var(--ease-premium)] group-hover:translate-x-2 sm:size-9" />

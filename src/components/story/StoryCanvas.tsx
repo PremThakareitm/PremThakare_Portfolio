@@ -89,8 +89,8 @@ export function StoryCanvas({ section }: { section: RefObject<HTMLElement | null
     if (!canvas || !g || !section.current) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dark = colorTheme === "dark";
-    const main = dark ? "oklch(0.86 0.09 235)" : "oklch(0.36 0.1 250)";
-    const warm = dark ? "oklch(0.83 0.13 70)" : "oklch(0.55 0.15 45)";
+    const main = dark ? "oklch(0.86 0.09 235)" : "oklch(0.3 0.05 55)";
+    const warm = dark ? "oklch(0.83 0.13 70)" : "oklch(0.45 0.15 28)";
     const pos = new Float32Array(COUNT * 2);
     const pointer = { x: -9999, y: -9999 };
     let w = 0;

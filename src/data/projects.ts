@@ -1,5 +1,3 @@
-import { media } from "@/config/media";
-
 export type ProjectStat = { value: string; label: string };
 
 export type FlowStep = { title: string; note: string; plain?: string };
@@ -43,7 +41,8 @@ export type Project = {
   status?: string;
   stats?: ProjectStat[];
   links?: { label: string; href: string }[];
-  media: { kind: "video" | "image" | "gradient" | "art"; src?: string; tone?: string };
+  /** Colour of the drawn cover and page accents; see [data-tone] in styles.css. */
+  tone: string;
 };
 
 export const projects: Project[] = [
@@ -136,7 +135,7 @@ export const projects: Project[] = [
       { value: "AI Resume", label: "OpenAI and Claude generation" },
       { value: "Multi-cloud", label: "AWS, Azure, GitHub Actions" },
     ],
-    media: { kind: "image", src: media.stills.campuspe, tone: "blue" },
+    tone: "blue",
   },
   {
     slug: "explaininspect-ai",
@@ -233,7 +232,7 @@ export const projects: Project[] = [
         href: "https://github.com/PremThakareitm/Feature-Enginnering-and-MLOps-Applied-Data-Science-and-Emerging-Technology",
       },
     ],
-    media: { kind: "art", tone: "amber" },
+    tone: "amber",
   },
   {
     slug: "disaster-tweet-triage",
@@ -324,7 +323,7 @@ export const projects: Project[] = [
         href: "https://github.com/PremThakareitm/Foundation-of-AI-ML-and-Data-Science-Machine-Learning-and-Model-Building",
       },
     ],
-    media: { kind: "art", tone: "clay" },
+    tone: "clay",
   },
   {
     slug: "llm-inference-service",
@@ -418,7 +417,7 @@ export const projects: Project[] = [
         href: "https://github.com/PremThakareitm/Deep-Learning-and-Neural-Networks-AI-Engineering-LLM-and-Prompt-Engineering",
       },
     ],
-    media: { kind: "art", tone: "blue" },
+    tone: "blue",
   },
   {
     slug: "startupfund-ai",
@@ -519,7 +518,7 @@ export const projects: Project[] = [
     links: [
       { label: "Source code", href: "https://github.com/PremThakareitm/Mini-Project-Assignment" },
     ],
-    media: { kind: "art", tone: "green" },
+    tone: "green",
   },
   {
     slug: "mailmind",
@@ -571,7 +570,7 @@ export const projects: Project[] = [
     ],
     outcome:
       "One pipeline that classifies an email and retrieves related messages, with both model families compared side by side.",
-    media: { kind: "art", tone: "violet" },
+    tone: "violet",
   },
   {
     slug: "ai-resume-generator",
@@ -631,7 +630,7 @@ export const projects: Project[] = [
     links: [
       { label: "Source code", href: "https://github.com/PremThakareitm/AI_resume_generator" },
     ],
-    media: { kind: "art", tone: "slate" },
+    tone: "slate",
   },
   {
     slug: "micekart",
@@ -676,7 +675,7 @@ export const projects: Project[] = [
       { title: "Client team", note: "The business follows up" },
     ],
     outcome: "Shipped a responsive, search-oriented platform for the client.",
-    media: { kind: "image", src: media.stills.micekart, tone: "slate" },
+    tone: "slate",
   },
   {
     slug: "shivai-masale",
@@ -722,7 +721,7 @@ export const projects: Project[] = [
       { title: "Product range", note: "Spices presented clearly on any screen" },
     ],
     outcome: "Delivered a responsive brand website for the client.",
-    media: { kind: "image", src: media.stills["shivai-masale"], tone: "warm" },
+    tone: "warm",
   },
   {
     slug: "nakoda-overseas",
@@ -771,7 +770,7 @@ export const projects: Project[] = [
         href: "https://github.com/PremThakareitm/NakodaOverseas_Import-Export",
       },
     ],
-    media: { kind: "image", src: media.stills["nakoda-overseas"], tone: "green" },
+    tone: "green",
   },
   {
     slug: "livspace-clone",
@@ -845,7 +844,7 @@ export const projects: Project[] = [
         href: "https://github.com/PremThakareitm/STQA-Testing-Automation-Suite",
       },
     ],
-    media: { kind: "image", src: media.stills["livspace-clone"], tone: "clay" },
+    tone: "clay",
   },
   {
     slug: "restaurant-digital-menu",
@@ -893,7 +892,7 @@ export const projects: Project[] = [
     links: [
       { label: "Source code", href: "https://github.com/PremThakareitm/Restaurant-Digital-Menu" },
     ],
-    media: { kind: "art", tone: "warm" },
+    tone: "warm",
   },
   {
     slug: "grabon",
@@ -950,7 +949,7 @@ export const projects: Project[] = [
         href: "https://github.com/PremThakareitm/GrabOn-Food-Delivery-Web-Application",
       },
     ],
-    media: { kind: "image", src: media.stills.grabon, tone: "amber" },
+    tone: "amber",
   },
 ];
 

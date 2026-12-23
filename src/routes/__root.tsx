@@ -105,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600&family=Sora:wght@300;400;500&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap",
       },
     ],
   }),
@@ -117,8 +117,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark" data-mode="cinematic">
+    <html lang="en" className="dark" data-mode="cinematic" suppressHydrationWarning>
       <head>
+        {/* Before first paint, so light-theme visitors never see a dark flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{if(localStorage.getItem("prem.color-theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}',
+          }}
+        />
         <HeadContent />
       </head>
       <body>
